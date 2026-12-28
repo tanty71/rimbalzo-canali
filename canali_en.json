@@ -1,0 +1,23 @@
+[
+ {"n": 801, "t": "Al Jazeera English", "g": "eng", "u": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8", "p": "https://www.aljazeera.com/live"},
+ {"n": 802, "t": "DW English", "g": "eng", "u": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8", "p": "https://www.dw.com/en/live-tv/channel-english"},
+ {"n": 803, "t": "France 24 English", "g": "eng", "u": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8", "p": "https://www.france24.com/en/live"},
+ {"n": 804, "t": "Euronews English", "g": "eng", "u": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8", "p": "https://www.euronews.com/live"},
+ {"n": 805, "t": "Africanews", "g": "eng", "u": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8", "p": "https://www.africanews.com/live/"},
+ {"n": 806, "t": "NHK World-Japan", "g": "eng", "u": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8", "p": "https://www3.nhk.or.jp/nhkworld/en/live/"},
+ {"n": 807, "t": "Arirang TV", "g": "eng", "u": "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"},
+ {"n": 808, "t": "TRT World", "g": "eng", "u": "https://tv-trtworld.medya.trt.com.tr/master.m3u8", "p": "https://www.trtworld.com/live"},
+ {"n": 809, "t": "CGTN", "g": "eng", "u": "https://news.cgtn.com/resource/live/english/cgtn-news.m3u8", "p": "https://www.cgtn.com/tv"},
+ {"n": 810, "t": "India Today", "g": "eng", "u": "https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8", "p": "https://www.indiatoday.in/livetv"},
+ {"n": 811, "t": "i24NEWS English", "g": "eng", "u": "https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8"},
+ {"n": 812, "t": "CBS News 24/7", "g": "eng", "u": "https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8", "p": "https://www.cbsnews.com/live/"},
+ {"n": 813, "t": "Global News Canada", "g": "eng", "u": "https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/.m3u8", "p": "https://globalnews.ca/live/national/"},
+ {"n": 814, "t": "ABC News Australia", "g": "eng", "u": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8", "p": "https://www.abc.net.au/news/newschannel"},
+ {"n": 815, "t": "SABC News", "g": "eng", "u": "https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8"},
+ {"n": 816, "t": "Bloomberg TV Europe", "g": "eng", "u": "https://bloomberg.com/media-manifest/streams/eu.m3u8", "p": "https://www.bloomberg.com/live/europe"},
+ {"n": 817, "t": "Bloomberg Originals", "g": "eng", "u": "https://www.bloomberg.com/media-manifest/streams/originals-global.m3u8"},
+ {"n": 818, "t": "Cheddar News", "g": "eng", "u": "https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8"},
+ {"n": 819, "t": "Fox Weather", "g": "eng", "u": "https://247wlive.foxweather.com/stream/index.m3u8", "p": "https://www.foxweather.com/live"},
+ {"n": 820, "t": "Oireachtas TV", "g": "eng", "u": "https://oirtv.oireachtas.ie/hls.m3u8", "p": "https://www.oireachtas.ie/en/oireachtas-tv/"},
+ {"n": 821, "t": "UN Web TV", "g": "eng", "u": "https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8", "p": "https://webtv.un.org/"}
+]
