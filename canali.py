@@ -2,7 +2,9 @@
 """Rigenera l'elenco canali. Uso: canali.py italy.md it.m3u canali_extra.json channels.js canali.json
 italy.md  = github.com/Free-TV/IPTV  lists/italy.md        (elenco principale)
 it.m3u    = github.com/iptv-org/iptv streams/it.m3u        (integra quello che manca)
-canali_extra.json = canali aggiunti a mano da noi: vincono su tutto"""
+canali_extra.json = canali aggiunti a mano da noi: vincono su tutto
+canali_en.json = canali in inglese, scelti a mano: stanno a parte ("x") cosi' le versioni dell'app fino alla 1.7 li ignorano"""
+import os
 import re,sys,json,datetime
 from urllib.parse import urlparse
 src=open(sys.argv[1],encoding='utf8').read()
@@ -65,6 +67,8 @@ print('aggiunti dalla seconda fonte:',len(agg),', '.join(agg))
 o={'rai':0,'med':1,'wbd':2,'naz':3,'mus':4,'loc':5}
 out.sort(key=lambda c:(o[c['g']],c['n'] or 9999,c['t'].lower()))
 v=int(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M'))
-json.dump({'v':v,'c':out},open(sys.argv[5],'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # va sul sito: aggiorna i canali senza una nuova versione
-open(sys.argv[4],'w',encoding='utf8').write('var CHANNELS_V=%d;\nvar CHANNELS=[\n'%v+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in out)+'\n];\n')
+en=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'canali_en.json'),encoding='utf8'))
+ge=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'guida_id.json'),encoding='utf8'))   # guida TV: s = codice Sky, m = codice Mediaset
+json.dump({'v':v,'c':out,'x':en,'e':ge},open(sys.argv[5],'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # va sul sito: aggiorna i canali senza una nuova versione
+open(sys.argv[4],'w',encoding='utf8').write('var CHANNELS_V=%d;\nvar CHANNELS=[\n'%v+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in out)+'\n];\nvar CHANNELS_X='+json.dumps(en,ensure_ascii=False,separators=(',',':'))+';\nvar GUIDE_IDS='+json.dumps(ge,ensure_ascii=False,separators=(',',':'))+';\n')
 import collections;print(len(out),collections.Counter(c['g'] for c in out))
