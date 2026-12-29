@@ -1,4 +1,7 @@
 [
+ {"n":550,"t":"San Marino RTV","g":"naz","p":"https://www.sanmarinortv.sm/programmi/web-tv"},
+ {"n":0,"t":"Teletruria","g":"loc","u":"https://cb01a76aa80f4069b2bf82c90466134a.msvdn.net/live/S79636643/7iyY76l3IDBd/playlist.m3u8","p":"https://www.teletruria.it/"},
+ {"n":0,"t":"Telebari","g":"loc","u":"https://w1.mediastreaming.it/telebari/livestream/playlist.m3u8","p":"https://www.telebari.it/diretta-tv"},
  {"n":257,"t":"Gambero Rosso","g":"naz","u":"https://amg14891-amg14891c3-amgplt0033.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg14891-amg14891c3-amgplt0033/playlist.m3u8","p":"https://www.gamberorosso.tv/","l":"https://i.imgur.com/RApMW5x.png"},
  {"n":0,"t":"Dolomiti Life TV","g":"naz","u":"https://stream.mariatvcdn.com/teledolomiti/a66b8b8ac2baee06f136e87b9805774d.sdp/playlist.m3u8","p":"https://www.dolomitilifetv.it/"},
  {"n":0,"t":"Classic Arts Showcase","g":"mus","u":"https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8","p":"https://www.classicartsshowcase.org/watch-classic-arts-showcase/"},
