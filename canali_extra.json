@@ -1,5 +1,14 @@
 [
  {"n":257,"t":"Gambero Rosso","g":"naz","u":"https://amg14891-amg14891c3-amgplt0033.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg14891-amg14891c3-amgplt0033/playlist.m3u8","p":"https://www.gamberorosso.tv/","l":"https://i.imgur.com/RApMW5x.png"},
  {"n":0,"t":"Dolomiti Life TV","g":"naz","u":"https://stream.mariatvcdn.com/teledolomiti/a66b8b8ac2baee06f136e87b9805774d.sdp/playlist.m3u8","p":"https://www.dolomitilifetv.it/"},
- {"n":0,"t":"Classic Arts Showcase","g":"mus","u":"https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8","p":"https://www.classicartsshowcase.org/watch-classic-arts-showcase/"}
+ {"n":0,"t":"Classic Arts Showcase","g":"mus","u":"https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8","p":"https://www.classicartsshowcase.org/watch-classic-arts-showcase/"},
+ {"n":831,"t":"DanceTV","g":"mus","u":"https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8","p":"https://www.dancetv.net/"},
+ {"n":832,"t":"DanceTV Deep House","g":"mus","u":"https://m1b2.worldcast.tv/dancetelevisiontwo/2/dancetelevisiontwo.m3u8","p":"https://www.dancetv.net/"},
+ {"n":833,"t":"DanceTV Techno","g":"mus","u":"https://m2b2.worldcast.tv:7443/dancetelevisionthree/2/dancetelevisionthree.m3u8","p":"https://www.dancetv.net/"},
+ {"n":834,"t":"DanceTV Tech House","g":"mus","u":"https://m2b2.worldcast.tv:7443/dancetelevisionfour/2/dancetelevisionfour.m3u8","p":"https://www.dancetv.net/"},
+ {"n":835,"t":"DanceTV House","g":"mus","u":"https://m2b2.worldcast.tv:7443/dancetelevisionfive/2/dancetelevisionfive.m3u8","p":"https://www.dancetv.net/"},
+ {"n":836,"t":"DanceTV Minimal","g":"mus","u":"https://mbit1.worldcast.tv:9443/dancetelevisionsix/multibit.m3u8","p":"https://www.dancetv.net/"},
+ {"n":837,"t":"DanceTV EDM","g":"mus","u":"https://mbit1.worldcast.tv:9443/dancetelevisionseven/multibit.m3u8","p":"https://www.dancetv.net/"},
+ {"n":838,"t":"DanceTV Chill","g":"mus","u":"https://mbit1.worldcast.tv:9443/dancetelevisioneight/multibit.m3u8","p":"https://www.dancetv.net/"},
+ {"n":839,"t":"DanceTV Melodic","g":"mus","u":"https://mbit1.worldcast.tv:9443/dancetelevisionnine/multibit.m3u8","p":"https://www.dancetv.net/"}
 ]
