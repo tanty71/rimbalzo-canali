@@ -27,6 +27,20 @@ def prova(u):
     except urllib.error.HTTPError as e: return 'no' if e.code in(404,410) else 'boh'
     except urllib.error.URLError as e: return 'no' if isinstance(e.reason,(socket.gaierror,ConnectionRefusedError)) else 'boh'
     except Exception: return 'boh'
+def viva(c):
+    """webcam: no = foto sparita o diretta YouTube chiusa"""
+    u=c.get('u') or 'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+c['y']
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=12) as r: r.read(64); return 'ok'
+    except urllib.error.HTTPError as e: return 'no' if e.code in(404,410) or 'y' in c and e.code in(400,401,403) else 'boh'
+    except Exception: return 'boh'
+def webcam(w,conta,viva=viva):
+    out=[];c2={}
+    for c in w['c']:
+        n=conta.get(c['t'],0)+1 if viva(c)=='no' else 0
+        if n: c2[c['t']]=n
+        if n<3: out.append(c)
+    return {'c':out,'r':w['r']},c2
 host=lambda u:(urlparse(u or '').hostname or '').lower()
 base=lambda h:'.'.join(h.split('.')[-2:])
 def fidato(u,hosts,basi):
@@ -79,13 +93,14 @@ def main():
     o={'rai':0,'med':1,'wbd':2,'naz':3,'mus':4,'loc':5}; out.sort(key=lambda c:(o[c['g']],c['n'] or 9999,c['t'].lower()))
     ge=json.load(open('guida_id.json',encoding='utf8'))
     ora=datetime.datetime.now(datetime.timezone.utc); en,c2=inglese(json.load(open('canali_en.json',encoding='utf8')),stato.get('inglese',{})); nuovo=out!=P or en!=prima.get('x') or ge!=prima.get('e')
-    if nuovo: json.dump({'v':max(prima['v']+1,int(ora.strftime('%Y%m%d%H%M'))),'c':out,'x':en,'e':ge},open('canali.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+    wc,w2=webcam(json.load(open('webcam.json',encoding='utf8')),stato.get('webcam',{})); nuovo=nuovo or wc!=prima.get('w')
+    if nuovo: json.dump({'v':max(prima['v']+1,int(ora.strftime('%Y%m%d%H%M'))),'c':out,'x':en,'e':ge,'w':wc},open('canali.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
     vecchio=stato.get('controllo','2000-01-01'); giorni=(ora.date()-datetime.date.fromisoformat(vecchio)).days
-    if nuovo or manca!=stato.get('manca',{}) or c2!=stato.get('inglese',{}) or giorni>=20:   # un segno di vita ogni 20 giorni: GitHub spegne le attivita' degli archivi fermi da 60
-        json.dump({'controllo':ora.date().isoformat(),'manca':manca,'inglese':c2},open('stato.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
+    if nuovo or manca!=stato.get('manca',{}) or c2!=stato.get('inglese',{}) or w2!=stato.get('webcam',{}) or giorni>=20:   # un segno di vita ogni 20 giorni: GitHub spegne le attivita' degli archivi fermi da 60
+        json.dump({'controllo':ora.date().isoformat(),'manca':manca,'inglese':c2,'webcam':w2},open('stato.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
     md='# Da approvare\n\nCanali trovati di notte ma non pubblicati: il server non e\' ancora conosciuto e va controllato che sia dell\'emittente.\nPer accettarne uno, aggiungilo a `canali_extra.json`.\n\n'+(''.join('- **%s** (%s)\n  `%s`\n'%a for a in sorted(att)) or 'Niente in attesa.\n')
     open('da_approvare.md','w',encoding='utf8').write(md)
-    rep='In inglese: %d su %d attivi.\n'%(len(en),len(json.load(open('canali_en.json',encoding='utf8'))))+'Canali: %d (prima %d). In attesa di approvazione: %d. Assenti dalle fonti ma ancora tenuti: %d.\n'%(len(out),len(P),len(att),len(manca))+''.join('- '+x+'\n' for x in log)
+    rep='Webcam: %d attive.\n'%len(wc['c'])+'In inglese: %d su %d attivi.\n'%(len(en),len(json.load(open('canali_en.json',encoding='utf8'))))+'Canali: %d (prima %d). In attesa di approvazione: %d. Assenti dalle fonti ma ancora tenuti: %d.\n'%(len(out),len(P),len(att),len(manca))+''.join('- '+x+'\n' for x in log)
     print(rep)
     if os.environ.get('GITHUB_STEP_SUMMARY'): open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8').write(rep)
 if __name__=='__main__': main()
