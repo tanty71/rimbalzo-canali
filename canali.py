@@ -69,6 +69,7 @@ out.sort(key=lambda c:(o[c['g']],c['n'] or 9999,c['t'].lower()))
 v=int(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M'))
 en=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'canali_en.json'),encoding='utf8'))
 ge=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'guida_id.json'),encoding='utf8'))   # guida TV: s = codice Sky, m = codice Mediaset
-json.dump({'v':v,'c':out,'x':en,'e':ge},open(sys.argv[5],'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # va sul sito: aggiorna i canali senza una nuova versione
-open(sys.argv[4],'w',encoding='utf8').write('var CHANNELS_V=%d;\nvar CHANNELS=[\n'%v+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in out)+'\n];\nvar CHANNELS_X='+json.dumps(en,ensure_ascii=False,separators=(',',':'))+';\nvar GUIDE_IDS='+json.dumps(ge,ensure_ascii=False,separators=(',',':'))+';\n')
+wc=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'webcam.json'),encoding='utf8'))   # webcam: u = foto, y = diretta YouTube; r = radio di sottofondo
+json.dump({'v':v,'c':out,'x':en,'e':ge,'w':wc},open(sys.argv[5],'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # va sul sito: aggiorna i canali senza una nuova versione
+open(sys.argv[4],'w',encoding='utf8').write('var CHANNELS_V=%d;\nvar CHANNELS=[\n'%v+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in out)+'\n];\nvar CHANNELS_X='+json.dumps(en,ensure_ascii=False,separators=(',',':'))+';\nvar GUIDE_IDS='+json.dumps(ge,ensure_ascii=False,separators=(',',':'))+';\nvar WEBCAMS='+json.dumps(wc,ensure_ascii=False,separators=(',',':'))+';\n')
 import collections;print(len(out),collections.Counter(c['g'] for c in out))
