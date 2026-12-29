@@ -28,11 +28,11 @@ def prova(u):
     except urllib.error.URLError as e: return 'no' if isinstance(e.reason,(socket.gaierror,ConnectionRefusedError)) else 'boh'
     except Exception: return 'boh'
 def viva(c):
-    """webcam: no = foto sparita o diretta YouTube chiusa"""
-    u=c.get('u') or 'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+c['y']
+    """webcam: no = diretta YouTube chiusa, o tolta dal proprietario dai siti esterni"""
+    u='https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+c['y']
     try:
         with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=12) as r: r.read(64); return 'ok'
-    except urllib.error.HTTPError as e: return 'no' if e.code in(404,410) or 'y' in c and e.code in(400,401,403) else 'boh'
+    except urllib.error.HTTPError as e: return 'no' if e.code in(404,410) or e.code in(400,401,403) else 'boh'
     except Exception: return 'boh'
 def webcam(w,conta,viva=viva):
     out=[];c2={}
