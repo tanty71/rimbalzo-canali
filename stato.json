@@ -1,6 +1,10 @@
 {
- "controllo": "2026-12-31",
- "manca": {},
+ "controllo": "2027-01-02",
+ "manca": {
+  "Travel TV": 1,
+  "Bike Channel": 1,
+  "Radio 24 TV": 1
+ },
  "inglese": {},
  "webcam": {}
 }
